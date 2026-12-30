@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "be-kinderopvang",
+  "cases": [
+    {
+      "id": "oct-default-mid-50k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-VLG-IKT-2026-OCT",
+        "BE-FED-WIB145-35-2026"
+      ],
+      "derivation": [
+        "50000*0.000385=€19.25; 20d=€385.00/mo; fed capped at €17.30*20*0.45=€155.70/mo; net=€229.30/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "50000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "1925",
+        "lowIncomeDiscountPct": "0",
+        "fullDayTariffCents": "1925",
+        "grossDailyCents": "1925",
+        "grossMonthlyCents": "38500",
+        "eligibleDailyCents": "1730",
+        "baseFedAnnualCents": "186840",
+        "monthlyTaxSavingCents": "15570",
+        "netMonthlyCents": "22930",
+        "netAnnualCents": "275160"
+      }
+    },
+    {
+      "id": "oct-low-income-22k-25pct-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART28-1-2026-OCT",
+        "BE-FED-WIB145-35-2026"
+      ],
+      "derivation": [
+        "22000*0.000385=€8.47; <=€22,737.03 => 25% off => €6.35 < €6.68 floor => €6.68/d; 20d=€133.60; 45%=€60.12; net=€73.48/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "22000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "847",
+        "lowIncomeDiscountPct": "25",
+        "afterLowIncomeCents": "635",
+        "fullDayTariffCents": "668",
+        "grossMonthlyCents": "13360",
+        "baseFedAnnualCents": "72144",
+        "monthlyTaxSavingCents": "6012",
+        "netMonthlyCents": "7348",
+        "netAnnualCents": "88176"
+      }
+    },
+    {
+      "id": "oct-zero-income-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART26-MIN-2026-OCT"
+      ],
+      "derivation": [
+        "€0 income -> floored at €6.68/d; 20d=€133.60; 45%=€60.12; net=€73.48/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "0.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "0",
+        "lowIncomeDiscountPct": "25",
+        "fullDayTariffCents": "668",
+        "grossMonthlyCents": "13360",
+        "netMonthlyCents": "7348"
+      }
+    },
+    {
+      "id": "oct-exact-t25-boundary-22737-03",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART28-1-2026-OCT"
+      ],
+      "derivation": [
+        "€22,737.03 exact T25 -> base €8.75, 25% off -> €6.56 < €6.68 -> €6.68/d."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "22737.03",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "875",
+        "lowIncomeDiscountPct": "25",
+        "afterLowIncomeCents": "656",
+        "fullDayTariffCents": "668"
+      }
+    },
+    {
+      "id": "oct-taper-24pct-22737-04",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART28-1-2026-OCT"
+      ],
+      "derivation": [
+        "€22,737.04 -> 1st €50 taper step -> 24% off €8.75 = €6.65 < €6.68 -> €6.68/d."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "22737.04",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "875",
+        "lowIncomeDiscountPct": "24",
+        "afterLowIncomeCents": "665",
+        "fullDayTariffCents": "668"
+      }
+    },
+    {
+      "id": "oct-taper-1pct-23937-03",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART28-1-2026-OCT"
+      ],
+      "derivation": [
+        "€23,937.03 -> 24th €50 step -> 1% off €9.22 = €9.13/d; 20d=€182.60; 45%=€82.17; net=€100.43/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "23937.03",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "922",
+        "lowIncomeDiscountPct": "1",
+        "afterLowIncomeCents": "913",
+        "fullDayTariffCents": "913",
+        "grossMonthlyCents": "18260",
+        "monthlyTaxSavingCents": "8217",
+        "netMonthlyCents": "10043"
+      }
+    },
+    {
+      "id": "oct-taper-0pct-23937-04",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART28-1-2026-OCT"
+      ],
+      "derivation": [
+        "€23,937.04 -> 0% low-income reduction -> €9.22/d; 20d=€184.40; 45%=€82.98; net=€101.42/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "23937.04",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "922",
+        "lowIncomeDiscountPct": "0",
+        "fullDayTariffCents": "922",
+        "grossMonthlyCents": "18440",
+        "monthlyTaxSavingCents": "8298",
+        "netMonthlyCents": "10142"
+      }
+    },
+    {
+      "id": "oct-exact-half-cent-31000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-BIGINT-HALFUP"
+      ],
+      "derivation": [
+        "31000*0.000385=11.935 -> exact BigInt HALF_UP €11.94/d; 20d=€238.80; 45%=€107.46; net=€131.34/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "31000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "1194",
+        "fullDayTariffCents": "1194",
+        "grossMonthlyCents": "23880",
+        "baseFedAnnualCents": "128952",
+        "monthlyTaxSavingCents": "10746",
+        "netMonthlyCents": "13134",
+        "netAnnualCents": "157608"
+      }
+    },
+    {
+      "id": "oct-b1-cap-boundary-55894-97",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-1-2026-OCT"
+      ],
+      "derivation": [
+        "€55,894.97 B1 upper -> 21.52 capped at €21.22/d; 20d=€424.40; net=€268.70/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "55894.97",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "2122",
+        "fullDayTariffCents": "2122",
+        "grossMonthlyCents": "42440",
+        "netMonthlyCents": "26870"
+      }
+    },
+    {
+      "id": "oct-b2-start-55894-98",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-2-2026-OCT"
+      ],
+      "derivation": [
+        "€55,894.98 B2 start -> *0.000380 = €21.24/d; 20d=€424.80; net=€269.10/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "55894.98",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "2124",
+        "fullDayTariffCents": "2124",
+        "grossMonthlyCents": "42480",
+        "netMonthlyCents": "26910"
+      }
+    },
+    {
+      "id": "oct-b2-two-children-70k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-2-2026-OCT",
+        "MB-ART28-2-KINDKORTING"
+      ],
+      "derivation": [
+        "70000*0.000380=€26.60 - €4.18 kindkorting = €22.42/d; 20d=€448.40; fed capped €155.70; net=€292.70/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "70000.00",
+        "qualifyingChildren": "2",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "2660",
+        "kindkortingCents": "418",
+        "fullDayTariffCents": "2242",
+        "grossMonthlyCents": "44840",
+        "monthlyTaxSavingCents": "15570",
+        "netMonthlyCents": "29270",
+        "netAnnualCents": "351240"
+      }
+    },
+    {
+      "id": "oct-b2-cap-79975-17",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-2-2026-OCT"
+      ],
+      "derivation": [
+        "€79,975.17 B2 upper -> capped at €28.07/d; 20d=€561.40; net=€405.70/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "79975.17",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "2807",
+        "fullDayTariffCents": "2807",
+        "grossMonthlyCents": "56140",
+        "netMonthlyCents": "40570"
+      }
+    },
+    {
+      "id": "oct-b3-first-step-79975-18",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-3-2026-OCT"
+      ],
+      "derivation": [
+        "€79,975.18 B3 1st started €3,700 step -> €28.07+€0.60=€28.67/d; 20d=€573.40; net=€417.70/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "79975.18",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "2867",
+        "fullDayTariffCents": "2867",
+        "grossMonthlyCents": "57340",
+        "netMonthlyCents": "41770"
+      }
+    },
+    {
+      "id": "oct-b3-90k-half-day-60pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART25-3-2026-OCT",
+        "SUBSIDIEBESLUIT-60PCT"
+      ],
+      "derivation": [
+        "€90k -> 3 steps -> €29.87 full; 60% half-day = €17.92/d; 20d=€358.40; fed €155.70; net=€202.70/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "90000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "half",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "fullDayTariffCents": "2987",
+        "durationPct": "60",
+        "grossDailyCents": "1792",
+        "grossMonthlyCents": "35840",
+        "eligibleDailyCents": "1730",
+        "netMonthlyCents": "20270",
+        "netAnnualCents": "243240"
+      }
+    },
+    {
+      "id": "oct-b3-max-cap-140k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART26-MAX-2026-OCT"
+      ],
+      "derivation": [
+        "€140k -> 17 steps -> €38.27 capped at €37.06/d; 20d=€741.20; fed €155.70; net=€585.50/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "140000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "3706",
+        "fullDayTariffCents": "3706",
+        "grossMonthlyCents": "74120",
+        "monthlyTaxSavingCents": "15570",
+        "netMonthlyCents": "58550",
+        "netAnnualCents": "702600"
+      }
+    },
+    {
+      "id": "oct-four-children-kindkorting-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MB-ART28-2-FLOOR"
+      ],
+      "derivation": [
+        "€40k -> €15.40 - 3*€4.18 (€12.54) = €2.86 < €6.68 floor -> €6.68/d."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "40000.00",
+        "qualifyingChildren": "4",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "1540",
+        "kindkortingCents": "1254",
+        "fullDayTariffCents": "668",
+        "grossMonthlyCents": "13360",
+        "netMonthlyCents": "7348"
+      }
+    },
+    {
+      "id": "oct-short-stay-40pct-50k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "SUBSIDIEBESLUIT-40PCT"
+      ],
+      "derivation": [
+        "€50k -> €19.25 * 40% = €7.70/d; 20d=€154.00; 45%=€69.30; net=€84.70/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "50000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "short",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "durationPct": "40",
+        "grossDailyCents": "770",
+        "grossMonthlyCents": "15400",
+        "eligibleDailyCents": "770",
+        "monthlyTaxSavingCents": "6930",
+        "netMonthlyCents": "8470"
+      }
+    },
+    {
+      "id": "oct-extended-stay-160pct-50k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "SUBSIDIEBESLUIT-160PCT"
+      ],
+      "derivation": [
+        "€50k -> €19.25 * 160% = €30.80/d; 20d=€616.00; fed capped €155.70; net=€460.30/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "50000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "extended",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "durationPct": "160",
+        "grossDailyCents": "3080",
+        "grossMonthlyCents": "61600",
+        "eligibleDailyCents": "1730",
+        "monthlyTaxSavingCents": "15570",
+        "netMonthlyCents": "46030"
+      }
+    },
+    {
+      "id": "oct-municipal-surtax-7pct-140k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-FED-WIB145-35-2026",
+        "BE-MUNICIPAL-SURTAX"
+      ],
+      "derivation": [
+        "€140k -> baseFed €1,868.40 + 7% municipal €130.79 = €1,999.19/yr (€166.60/mo); net €574.60/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "140000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "7.0"
+      },
+      "expected": {
+        "baseFedAnnualCents": "186840",
+        "municipalSavingAnnualCents": "13079",
+        "totalTaxSavingAnnualCents": "199919",
+        "monthlyTaxSavingCents": "16660",
+        "netMonthlyCents": "57460",
+        "netAnnualCents": "689521"
+      }
+    },
+    {
+      "id": "oct-single-parent-full-75pct-19720",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-FED-WIB145-35-SP75"
+      ],
+      "derivation": [
+        "€19,720 single parent -> full 75% (45% €721.44 + 30% €480.96 = €1,202.40/yr, €100.20/mo); net €33.40/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "19720.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "1",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "fullDayTariffCents": "668",
+        "spEnhancedEligible": true,
+        "baseFedAnnualCents": "72144",
+        "enhancedSupplementAnnualCents": "48096",
+        "totalTaxSavingAnnualCents": "120240",
+        "monthlyTaxSavingCents": "10020",
+        "netMonthlyCents": "3340",
+        "fedEffectiveRateBps": "7500"
+      }
+    },
+    {
+      "id": "oct-single-parent-degressive-22000",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-FED-WIB145-35-SP75",
+        "BE-MUNICIPAL-NO-REFUNDABLE"
+      ],
+      "derivation": [
+        "€22,000 single parent + 7% muni -> baseFed €721.44, enhanced €272.88, muni ONLY on baseFed = €50.50; total €1,044.82/yr (€87.07/mo); net €46.53/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "22000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "1",
+        "municipalSurtaxPct": "7.0"
+      },
+      "expected": {
+        "fullDayTariffCents": "668",
+        "spEnhancedEligible": true,
+        "baseFedAnnualCents": "72144",
+        "enhancedSupplementAnnualCents": "27288",
+        "municipalSavingAnnualCents": "5050",
+        "totalTaxSavingAnnualCents": "104482",
+        "monthlyTaxSavingCents": "8707",
+        "netMonthlyCents": "4653",
+        "fedEffectiveRateBps": "6202"
+      }
+    },
+    {
+      "id": "oct-single-parent-below-4200-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-FED-WIB145-35-SP4200"
+      ],
+      "derivation": [
+        "€4,199.99 < €4,200 min professional income -> no enhanced supplement; standard 45% applies."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "4199.99",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "1",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "spEnhancedEligible": false,
+        "enhancedSupplementAnnualCents": "0",
+        "baseFedAnnualCents": "72144",
+        "fedEffectiveRateBps": "4500",
+        "netMonthlyCents": "7348"
+      }
+    },
+    {
+      "id": "oct-single-parent-at-24990-phaseout",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-FED-WIB145-35-SP24990"
+      ],
+      "derivation": [
+        "€24,990.00 >= phaseout -> enhanced=0; base €9.62/d; 20d=€192.40; 45%=€86.58; net=€105.82/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "24990.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "1",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "spEnhancedEligible": false,
+        "fullDayTariffCents": "962",
+        "enhancedSupplementAnnualCents": "0",
+        "monthlyTaxSavingCents": "8658",
+        "netMonthlyCents": "10582",
+        "fedEffectiveRateBps": "4500"
+      }
+    },
+    {
+      "id": "jan-period-low-income-19978-53-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-jan",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BE-VLG-IKT-2026-JAN",
+        "MB-ART28-1-2026-JAN"
+      ],
+      "derivation": [
+        "Jan-Sep 2026: €19,978.53 -> €7.69*75%=€5.77 < €6.47 floor -> €6.47/d; 20d=€129.40; 45%=€58.23; net=€71.17/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "19978.53",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "769",
+        "lowIncomeDiscountPct": "25",
+        "fullDayTariffCents": "647",
+        "grossMonthlyCents": "12940",
+        "monthlyTaxSavingCents": "5823",
+        "netMonthlyCents": "7117"
+      }
+    },
+    {
+      "id": "jan-period-taper-1pct-21178-53",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-jan",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MB-ART28-1-2026-JAN"
+      ],
+      "derivation": [
+        "Jan-Sep 2026: €21,178.53 -> 1% off €8.15 = €8.07/d; 20d=€161.40; 45%=€72.63; net=€88.77/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "21178.53",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "815",
+        "lowIncomeDiscountPct": "1",
+        "fullDayTariffCents": "807",
+        "grossMonthlyCents": "16140",
+        "monthlyTaxSavingCents": "7263",
+        "netMonthlyCents": "8877"
+      }
+    },
+    {
+      "id": "jan-period-b1-cap-54125-08",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-jan",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BE-VLG-IKT-2026-JAN"
+      ],
+      "derivation": [
+        "Jan-Sep 2026: €54,125.08 B1 upper -> capped at €20.55/d; 20d=€411.00; fed €155.70; net=€255.30/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "54125.08",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "2055",
+        "fullDayTariffCents": "2055",
+        "grossMonthlyCents": "41100",
+        "netMonthlyCents": "25530"
+      }
+    },
+    {
+      "id": "jan-period-b3-90k-half-day-60pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-jan",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BE-VLG-IKT-2026-JAN",
+        "SUBSIDIEBESLUIT-60PCT"
+      ],
+      "derivation": [
+        "Jan-Sep 2026: €90k -> 4 steps -> €29.58 full; 60%=€17.75/d; 20d=€355.00; fed €155.70; net=€199.30/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "90000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "half",
+        "daysPerMonth": "20",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "fullDayTariffCents": "2958",
+        "grossDailyCents": "1775",
+        "grossMonthlyCents": "35500",
+        "netMonthlyCents": "19930",
+        "netAnnualCents": "239160"
+      }
+    },
+    {
+      "id": "jan-period-two-children-max-cap-140k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-ikt-2026-jan",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BE-VLG-IKT-2026-JAN",
+        "MB-ART28-2-KINDKORTING"
+      ],
+      "derivation": [
+        "Jan-Sep 2026: €140k max €35.89 - €4.05 = €31.84/d; 12d=€382.08; fed capped 17.30*144*0.45=€1,121.04 (€93.42/mo); net=€288.66/mo."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "140000.00",
+        "qualifyingChildren": "2",
+        "stayDuration": "full",
+        "daysPerMonth": "12",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "baseFullDayCents": "3589",
+        "kindkortingCents": "405",
+        "fullDayTariffCents": "3184",
+        "grossMonthlyCents": "38208",
+        "baseFedAnnualCents": "112104",
+        "monthlyTaxSavingCents": "9342",
+        "netMonthlyCents": "28866"
+      }
+    },
+    {
+      "id": "oct-low-income-15k-2days-halfcent",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-ikt-2026-oct",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "BE-VLG-IKT-2026-OCT",
+        "BE-FED-WIB145-35-2026"
+      ],
+      "derivation": [
+        "€15k 1 child full day 2d/mo: floored at €6.68/d; 2d=€13.36/mo (€160.32/yr); 45% fed = €72.14/yr (€6.01/mo); net €7.35/mo (€88.18/yr). Combined 2026 calendar split (9m*2*6.47 + 3m*2*6.68 = €156.54) -> 45% = €70.44 exact, net €86.10."
+      ],
+      "input": {
+        "jointTaxableIncomeEur": "15000.00",
+        "qualifyingChildren": "1",
+        "stayDuration": "full",
+        "daysPerMonth": "2",
+        "singleParentTax": "0",
+        "municipalSurtaxPct": "0.0"
+      },
+      "expected": {
+        "fullDayTariffCents": "668",
+        "grossMonthlyCents": "1336",
+        "grossAnnualCents": "16032",
+        "baseFedAnnualCents": "7214",
+        "monthlyTaxSavingCents": "601",
+        "netMonthlyCents": "735",
+        "netAnnualCents": "8818"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "50,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "50000.00",
+          5000000
+        ],
+        [
+          "31000.00",
+          3100000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "50000.123",
+          null
+        ],
+        [
+          "abc",
+          null
+        ]
+      ],
+      "basis": "BE-IKT-AMOUNT: Strict EUR euro-cent parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)"
+    },
+    "fields": {
+      "incomeFieldValidation": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "netMonthlyCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "50000.00",
+          22930
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "50000.123",
+            null
+          ]
+        ],
+        "basis": "BE-IKT-FIELD-INCOME: Joint taxable income accepts 0.00..1,000,000.00 EUR and retracts on invalid"
+      },
+      "daysFieldValidation": {
+        "field": "daysPerMonth",
+        "outputId": "netMonthlyCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "20",
+          22930
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "24",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "20.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "BE-IKT-FIELD-DAYS: Paid attended days/month accepts integer 1..23 and retracts on invalid"
+      },
+      "municipalFieldValidation": {
+        "field": "municipalSurtaxPct",
+        "outputId": "netMonthlyCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "0.0",
+          22930
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.1",
+            null
+          ],
+          [
+            "9.1",
+            null
+          ],
+          [
+            "7.12",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "BE-IKT-FIELD-MUNICIPAL: Municipal surtax accepts 0.0..9.0% (1 decimal) and retracts on invalid"
+      },
+      "childrenEnumValidation": {
+        "field": "qualifyingChildren",
+        "outputId": "netMonthlyCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "1",
+          22930
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "5",
+            null
+          ],
+          [
+            "invalid",
+            null
+          ]
+        ],
+        "basis": "BE-IKT-FIELD-CHILDREN: Qualifying dependent children enum accepts 1..4"
+      },
+      "stayEnumValidation": {
+        "field": "stayDuration",
+        "outputId": "netMonthlyCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "full",
+          22930
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "quarter",
+            null
+          ],
+          [
+            "invalid",
+            null
+          ]
+        ],
+        "basis": "BE-IKT-FIELD-STAY: Stay duration enum accepts full, half, short, extended"
+      },
+      "singleParentEnumValidation": {
+        "field": "singleParentTax",
+        "outputId": "netMonthlyCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "0",
+          22930
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            "yes",
+            null
+          ]
+        ],
+        "basis": "BE-IKT-FIELD-SINGLEPARENT: Single-parent tax flag accepts 0 or 1"
+      }
+    },
+    "boundaries": {
+      "octLowIncomeTaperEnd": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "fullDayTariffCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "23937.03",
+          913
+        ],
+        "at": [
+          "23937.04",
+          922
+        ],
+        "after": [
+          "24000.00",
+          924
+        ],
+        "basis": "MB Art. 28 §1 (Oct 2026): Low-income taper reaches 1% at €23,937.03 and 0% at €23,937.04"
+      },
+      "octBracket1To2": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "baseFullDayCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "55894.97",
+          2122
+        ],
+        "at": [
+          "55894.98",
+          2124
+        ],
+        "after": [
+          "60000.00",
+          2280
+        ],
+        "basis": "MB Art. 25 1°–2° (Oct 2026): Bracket 1 cap €21.22 up to €55,894.97; Bracket 2 starts at €55,894.98"
+      },
+      "octBracket2To3": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "baseFullDayCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "79975.17",
+          2807
+        ],
+        "at": [
+          "79975.18",
+          2867
+        ],
+        "after": [
+          "83675.18",
+          2927
+        ],
+        "basis": "MB Art. 25 2°–3° (Oct 2026): Bracket 2 cap €28.07 up to €79,975.17; Bracket 3 adds €0.60 per started €3,700"
+      },
+      "octMaxTariffCap": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "baseFullDayCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "128075.17",
+          3587
+        ],
+        "at": [
+          "131775.18",
+          3706
+        ],
+        "after": [
+          "150000.00",
+          3706
+        ],
+        "basis": "MB Art. 26 (Oct 2026): Maximum tariff capped at €37.06/day from 15th €3,700 step (€131,775.18)"
+      },
+      "janToOctRuleSwitch": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "fullDayTariffCents",
+        "evaluationDate": "2026-10-01",
+        "before": [
+          {
+            "jointTaxableIncomeEur": "140000.00",
+            "evaluationDate": "2026-09-30"
+          },
+          3589
+        ],
+        "at": [
+          {
+            "jointTaxableIncomeEur": "140000.00",
+            "evaluationDate": "2026-10-01"
+          },
+          3706
+        ],
+        "after": [
+          {
+            "jointTaxableIncomeEur": "140000.00",
+            "evaluationDate": "2026-12-31"
+          },
+          3706
+        ],
+        "basis": "MB Art. 6 (2026): Annual +3.27% indexation switches from €35.89 to €37.06 on 2026-10-01"
+      },
+      "singleParentFullToTaper": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "enhancedSupplementAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          {
+            "jointTaxableIncomeEur": "19720.00",
+            "singleParentTax": "1"
+          },
+          48096
+        ],
+        "at": [
+          {
+            "jointTaxableIncomeEur": "22000.00",
+            "singleParentTax": "1"
+          },
+          27288
+        ],
+        "after": [
+          {
+            "jointTaxableIncomeEur": "24990.00",
+            "singleParentTax": "1"
+          },
+          0
+        ],
+        "basis": "WIB 92 Art. 145^35 (AJ 2027): Single-parent +30% full <=€19,720, degressive to 0% at €24,990"
+      },
+      "fedDailyCapBoundary": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "eligibleDailyCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "40000.00",
+          1540
+        ],
+        "at": [
+          "44935.07",
+          1730
+        ],
+        "after": [
+          "50000.00",
+          1730
+        ],
+        "basis": "WIB 92 Art. 145^35 (AJ 2027): Federal daily deductible cost capped at €17.30/day"
+      },
+      "janLowIncomeTaperEnd": {
+        "field": "jointTaxableIncomeEur",
+        "outputId": "fullDayTariffCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "21178.53",
+          807
+        ],
+        "at": [
+          "21178.54",
+          815
+        ],
+        "after": [
+          "22000.00",
+          847
+        ],
+        "basis": "MB Art. 28 §1 (Jan–Sep 2026): Low-income taper reaches 1% at €21,178.53 and 0% at €21,178.54"
+      }
+    }
+  }
+}

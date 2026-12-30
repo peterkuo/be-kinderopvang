@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "BE-IKT-AMOUNT: Strict EUR euro-cent parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)",
+      "regional": true
+    },
+    "incomeFieldValidation": {
+      "kind": "field",
+      "basis": "BE-IKT-FIELD-INCOME: Joint taxable income accepts 0.00..1,000,000.00 EUR and retracts on invalid",
+      "regional": true
+    },
+    "daysFieldValidation": {
+      "kind": "field",
+      "basis": "BE-IKT-FIELD-DAYS: Paid attended days/month accepts integer 1..23 and retracts on invalid",
+      "regional": true
+    },
+    "municipalFieldValidation": {
+      "kind": "field",
+      "basis": "BE-IKT-FIELD-MUNICIPAL: Municipal surtax accepts 0.0..9.0% (1 decimal) and retracts on invalid",
+      "regional": true
+    },
+    "childrenEnumValidation": {
+      "kind": "field",
+      "basis": "BE-IKT-FIELD-CHILDREN: Qualifying dependent children enum accepts 1..4",
+      "regional": true
+    },
+    "stayEnumValidation": {
+      "kind": "field",
+      "basis": "BE-IKT-FIELD-STAY: Stay duration enum accepts full, half, short, extended",
+      "regional": true
+    },
+    "singleParentEnumValidation": {
+      "kind": "field",
+      "basis": "BE-IKT-FIELD-SINGLEPARENT: Single-parent tax flag accepts 0 or 1",
+      "regional": true
+    },
+    "octLowIncomeTaperEnd": {
+      "kind": "boundary",
+      "basis": "MB Art. 28 §1 (Oct 2026): Low-income taper reaches 1% at €23,937.03 and 0% at €23,937.04",
+      "regional": true
+    },
+    "octBracket1To2": {
+      "kind": "boundary",
+      "basis": "MB Art. 25 1°–2° (Oct 2026): Bracket 1 cap €21.22 up to €55,894.97; Bracket 2 starts at €55,894.98",
+      "regional": true
+    },
+    "octBracket2To3": {
+      "kind": "boundary",
+      "basis": "MB Art. 25 2°–3° (Oct 2026): Bracket 2 cap €28.07 up to €79,975.17; Bracket 3 adds €0.60 per started €3,700",
+      "regional": true
+    },
+    "octMaxTariffCap": {
+      "kind": "boundary",
+      "basis": "MB Art. 26 (Oct 2026): Maximum tariff capped at €37.06/day from 15th €3,700 step (€131,775.18)",
+      "regional": true
+    },
+    "janToOctRuleSwitch": {
+      "kind": "boundary",
+      "basis": "MB Art. 6 (2026): Annual +3.27% indexation switches from €35.89 to €37.06 on 2026-10-01",
+      "regional": true
+    },
+    "singleParentFullToTaper": {
+      "kind": "boundary",
+      "basis": "WIB 92 Art. 145^35 (AJ 2027): Single-parent +30% full <=€19,720, degressive to 0% at €24,990",
+      "regional": true
+    },
+    "fedDailyCapBoundary": {
+      "kind": "boundary",
+      "basis": "WIB 92 Art. 145^35 (AJ 2027): Federal daily deductible cost capped at €17.30/day",
+      "regional": true
+    },
+    "janLowIncomeTaperEnd": {
+      "kind": "boundary",
+      "basis": "MB Art. 28 §1 (Jan–Sep 2026): Low-income taper reaches 1% at €21,178.53 and 0% at €21,178.54",
+      "regional": true
+    }
+  }
+}

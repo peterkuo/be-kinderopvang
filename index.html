@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="nl-BE" data-region="BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Vlaanderen 2026 Inkomenstarief (Opgroeien IKT: jan–sep €6,47–€35,89 &amp; okt–dec €6,68–€37,06, MB Art. 28 §1 lage-inkomensvermindering, kindkorting) + Federale belastingvermindering kinderopvang 45%/75% (€17,30/dag, WIB 92 Art. 145^35) 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kinderopvang Vlaanderen (IKT) &amp; Fiscaal Voordeel 2026">
+  <meta property="og:description" content="100% offline Vlaamse kinderopvang calculator 2026: Opgroeien inkomenstarief (jan–sep &amp; okt–dec), 25% lage-inkomensvermindering, kindkorting, en federale 45%/75% belastingvermindering (€17,30/dag).">
+  <title>Kinderopvang Vlaanderen (IKT) 2026</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="BE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h6v5"/></svg>
+          <strong id="appTitle" data-text="appTitle">Kinderopvang Vlaanderen (IKT)</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">BE-VLG · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hulp &amp; instellingen" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Vlaams inkomenstarief 2026 (Opgroeien: jan–sep €6,47–€35,89; okt–dec €6,68–€37,06) &amp; federale belastingvermindering (€17,30/dag, 45%/75%). Controleer 2027-indexering op vlaanderen.be.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Opgeslagen voorkeuren waren onleesbaar of nieuwer. Standaardwaarden hersteld.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Opgeslagen data wissen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Onverwachte fout. Herstel de invoer of herlaad de pagina.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Herstellen</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Secties">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultaat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Invoer</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Geschatte nettokost per maand (na federale belastingvermindering)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">—</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroNetOut" dir="ltr">—</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">—</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGrossLabel">Bruto IKT / maand</span>
+            <div class="bar-track"><span id="barGrossFill" class="bar-fill" style="width:0%"></span></div>
+            <strong id="barGrossVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barFedLabel">Fed. belastingvoordeel</span>
+            <div class="bar-track"><span id="barFedFill" class="bar-fill is-winner" style="width:0%"></span></div>
+            <strong id="barFedVal" class="bar-val num accent-text" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMuniLabel">Gemeentebelasting</span>
+            <div class="bar-track"><span id="barMuniFill" class="bar-fill is-info" style="width:0%"></span></div>
+            <strong id="barMuniVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Netto eigen bijdrage</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net" style="width:0%"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDailyLabel">Bruto dagtarief (IKT)</span>
+            <strong id="dailyGrossOut" class="num" dir="ltr">—</strong>
+            <small id="dailyGrossSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTaxLabel">Belastingvoordeel / mnd</span>
+            <strong id="monthlyTaxOut" class="num accent-text" dir="ltr">—</strong>
+            <small id="monthlyTaxSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAnnualLabel">Constant-tarief / jaar</span>
+            <strong id="annualNetOut" class="num" dir="ltr">—</strong>
+            <small id="annualNetSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSplitLabel">2026 kalenderjaar (9+3 mnd)</span>
+            <strong id="splitNetOut" class="num" dir="ltr">—</strong>
+            <small id="splitNetSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="detailTitle">Wettelijke uitsplitsing &amp; 2026-kalenderjaar</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Actieve regelset</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="detailBaseLabel">Basisdagtarief &amp; lage-inkomensvermindering</td>
+                <td id="detailBaseOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="detailKindLabel">Kindkorting &amp; dagtarief na vloer</td>
+                <td id="detailKindOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="detailFedLabel">Fiscaal plafond €17,30/dag &amp; tarief</td>
+                <td id="detailFedOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="detailSplitLabel">2026 kalenderjaarsplitsing (9 mnd jan + 3 mnd okt)</td>
+                <td id="detailSplitOut" class="num" dir="ltr">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="shareBtn" type="button" class="btn-primary" data-text="shareBtn">Delen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="btn-toggle" aria-pressed="false" data-text="shareIncludeScenario">Scenario-samenvatting meesturen</button>
+          <button id="copySummaryBtn" type="button" class="btn-secondary" data-text="copySummary">Samenvatting kopiëren</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exporteren</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 afdrukken</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Gezin &amp; Opvanggegevens</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Herstellen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Snelle scenario's">
+          <button id="presetMidBtn" type="button" class="chip-btn is-active" data-text="presetMid">€50k · 1 kind</button>
+          <button id="presetLowSingleBtn" type="button" class="chip-btn" data-text="presetLowSingle">€22k · Alleenst.</button>
+          <button id="presetTwoKidsBtn" type="button" class="chip-btn" data-text="presetTwoKids">€70k · 2 kind.</button>
+          <button id="presetHighMaxBtn" type="button" class="chip-btn" data-text="presetHighMax">€140k · Max +7%</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="periodLabel">2026 IKT-tariefperiode</span>
+            <select id="rulePeriodIn">
+              <option value="oct" selected data-text="periodOct">Vanaf 1 okt 2026 (+3,27% · €6,68–€37,06)</option>
+              <option value="jan" data-text="periodJan">1 jan – 30 sep 2026 (€6,47–€35,89)</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span data-text="incomeLabel">Gezamenlijk belastbaar inkomen (€/jaar)</span>
+            <input id="incomeIn" type="text" inputmode="decimal" autocomplete="off" value="50000.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="childrenLabel">Kinderen ten laste (kindkorting)</span>
+            <select id="childrenIn">
+              <option value="1" selected data-text="kids1">1 kind (€0)</option>
+              <option value="2" data-text="kids2">2 kinderen (1× korting)</option>
+              <option value="3" data-text="kids3">3 kinderen (2× korting)</option>
+              <option value="4" data-text="kids4">4 kinderen (3× korting)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="stayLabel">Dagelijkse verblijfsduur</span>
+            <select id="stayDurationIn">
+              <option value="full" selected data-text="stayFull">Volle dag (5–&lt;11 uur · 100%)</option>
+              <option value="half" data-text="stayHalf">Halve dag (&lt;5 uur · 60%)</option>
+              <option value="short" data-text="stayShort">Korte opvang (&lt;3 uur BSO · 40%)</option>
+              <option value="extended" data-text="stayExtended">Verlengde opvang (≥11 uur · 160%)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="daysLabel">Betaalde aanwezige dagen / maand (1–23)</span>
+            <input id="daysIn" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="muniLabel">Gemeentebelasting (opcentiemen %, 0–9)</span>
+            <input id="municipalIn" type="text" inputmode="decimal" autocomplete="off" value="0.0" dir="ltr">
+          </label>
+
+          <label class="field span-2">
+            <span data-text="singleParentLabel">Alleenstaande ouder (code 1101, ≥€4.200 beroepsink.)</span>
+            <select id="singleParentIn">
+              <option value="0" selected data-text="spNo">Nee (standaard 45%)</option>
+              <option value="1" data-text="spYes">Ja (tot 75% bij inkomen &lt; €24.990)</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="legal-note" data-text="detailNote">Kindkorting 2026: bepaald door de effectieve startdatum van de opvang (niet attestvernieuwing) — start vanaf 1 jan 2026 tot 30 sep na 30 maanden; pre-2026 tot 12 jaar. Verlengde opvang (160%) geldt enkel bij procentueel tarief. Meerlingkorting &amp; OCMW/IVT uitgesloten. Fiscale aftrek (attest 281.86) vereist fiscaal ten laste / co-ouderschap en effectief gepresteerde dagen; bij alleenstaanden wordt nettoberoepsinkomen gelijkgesteld aan het ingevulde inkomen; keuze &lt;3 jaar vs. belastingvrije som is manueel.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="guideHeading">
+    <div class="dialog-head">
+      <strong id="guideHeading" data-text="helpTitle">Hulp, bronnen &amp; privacy</strong>
+      <button id="close" type="button" class="icon-btn" aria-label="Sluiten">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="lang-row">
+        <label for="language" data-text="language">Taal</label>
+        <select id="language" aria-label="Taal"></select>
+      </div>
+      <section class="pref-box">
+        <label class="optin-row">
+          <input id="saveInputsOptIn" type="checkbox">
+          <span data-text="saveOptInLabel">Invoer lokaal bewaren op dit toestel (opt-in)</span>
+        </label>
+        <p class="muted small-text" data-text="savePrefHint">Standaard wordt niets opgeslagen in localStorage. Schakel in om uw invoer lokaal te bewaren.</p>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Opgeslagen data wissen</button>
+      </section>
+      <section>
+        <h3 data-text="sourcesHeading">Officiële 2026-bronnen</h3>
+        <p data-text="sourcesBody">Subsidiebesluit 22 nov 2013 (DID 1023549) &amp; MB 23 apr 2014 (DID 1024268, Art. 6/25/26/28), Opgroeien 2026-publicatie (publicaties.vlaanderen.be/view-file/86705 p. 27: jan–sep &amp; okt–dec tariefschalen en 25% lage-inkomensvermindering), en FOD Financiën WIB 92 Art. 145^35 (AJ 2027: €17,30/dag, 45%, alleenstaanden tot 75%).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Aannames &amp; uitsluitingen</h3>
+        <p data-text="assumptionsBody">100% exacte BigInt-eurocentberekening (HALF_UP). Jaarbedragen zijn constant-tarief (12×) met aparte 9+3 mnd kalenderjaarsplitsing. Gemeentebelasting wordt enkel toegepast op de niet-terugbetaalbare 45%-basisvermindering. Wallonië (ONE), vrije prijs, OCMW/IVT en meerlingkorting zijn uitgesloten.</p>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="checkUpdate">Controleren op updates</button>
+        <p data-text="browserUpdates">De app controleert automatisch op updates wanneer u online bent.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="be-kinderopvang.html" data-text="download">Offline HTML downloaden</a>
+        <p data-text="downloadHelp">Sla één zelfstandig HTML-bestand op dat 100% offline werkt.</p>
+        <details id="versions">
+          <summary>Versiegeschiedenis</summary>
+          <p id="versionNotice" role="status" hidden></p>
+          <p><bdi id="activeVersion" dir="ltr"></bdi></p>
+          <ul id="pastVersions"></ul>
+          <button id="allVersions" type="button" hidden>Alle versies</button>
+        </details>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Meer apps van TaiOne ↗</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=be-kinderopvang&amp;lang=nl-BE" target="_blank" rel="noopener noreferrer" data-text="feedback">Probleem of voorstel melden</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT</a>
+      </section>
+    </div>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>

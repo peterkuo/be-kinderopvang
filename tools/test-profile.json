@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "比利時法蘭德斯 2026 所得連動托育費（Opgroeien Inkomenstarief：1–9 月 €6.47–€35.89 與 10–12 月 €6.68–€37.06 雙期規則、MB Art. 28 §1 低所得 25% 遞減減免、Kindkorting 子女折扣、全日／半日／短時／延長係數）與聯邦 45%／單親最高 75% 托育稅額扣抵（WIB 92 Art. 145^35 €17.30/日上限與地方附加稅）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "be-kinderopvang-2026",
+      "name": "選擇 2026 規則期別（1–9 月或 10–12 月）、輸入家戶應稅所得、符合資格子女數、每日托育時數、每月實際出勤日數、單親優惠與地方附加稅，核對毛日費、聯邦稅額扣抵、常數年化與 9+3 月 2026 曆年拆分淨自付額",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見每月淨自付額、毛日費、聯邦稅額扣抵與 2026 規則狀態",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "比利時家長於手機快速估算托育日費與淨月費"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡（scrollH ≤ 800），支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 雙期規則、低所得遞減與匯出明細"
+        }
+      ]
+    }
+  ]
+}
