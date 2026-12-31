@@ -84,7 +84,8 @@ const messages = Object.freeze({
     feedback: 'Probleem of voorstel melden',
     invalidMsg: 'Controleer uw invoer — resultaten verborgen tot alle velden geldig zijn.',
     invalidHashMsg: 'Ongeldige URL-parameters. Pas een veld aan of klik op Herstellen.',
-    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen."
+    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen.",
+    shareApp: "Deel deze app"
   }),
   en: Object.freeze({
     name: 'English',
@@ -169,7 +170,8 @@ const messages = Object.freeze({
     feedback: 'Report issue / suggestion',
     invalidMsg: 'Check your inputs — outputs are retracted until all fields are valid.',
     invalidHashMsg: 'Invalid URL parameters. Edit any field or click Reset.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   })
 });
 

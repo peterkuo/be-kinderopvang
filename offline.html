@@ -831,6 +831,7 @@ main {
         <p data-text="assumptionsBody">100% exacte BigInt-eurocentberekening (HALF_UP). Jaarbedragen zijn constant-tarief (12×) met aparte 9+3 mnd kalenderjaarsplitsing. Gemeentebelasting wordt enkel toegepast op de niet-terugbetaalbare 45%-basisvermindering. Wallonië (ONE), vrije prijs, OCMW/IVT en meerlingkorting zijn uitgesloten.</p>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Meer apps van TaiOne ↗</a>
@@ -863,7 +864,7 @@ SOFTWARE.</pre></details>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -952,7 +953,8 @@ const messages = Object.freeze({
     feedback: 'Probleem of voorstel melden',
     invalidMsg: 'Controleer uw invoer — resultaten verborgen tot alle velden geldig zijn.',
     invalidHashMsg: 'Ongeldige URL-parameters. Pas een veld aan of klik op Herstellen.',
-    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen."
+    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen.",
+    shareApp: "Deel deze app"
   }),
   en: Object.freeze({
     name: 'English',
@@ -1037,7 +1039,8 @@ const messages = Object.freeze({
     feedback: 'Report issue / suggestion',
     invalidMsg: 'Check your inputs — outputs are retracted until all fields are valid.',
     invalidHashMsg: 'Invalid URL parameters. Edit any field or click Reset.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   })
 });
 
@@ -9441,6 +9444,20 @@ if (isNodeCjs) {
     evaluateRuntimeWithDrafts
   };
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
